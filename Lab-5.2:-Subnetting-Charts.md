@@ -1,4 +1,4 @@
-# Lab Summary
+# Brief Summary of Lab
 The goal of this lab is to apply the process of subnetting by filling out a series of addresses based on a network address (broadcast address, range of usable IP addresses, etc.).
 
 ## Useful Commands and Instructions
