@@ -10,5 +10,5 @@ If in config mode
 West-Rtr(config)#
 May need to type 'exit'
 Run the following command to show the routing table
-**show ip route**
+`show ip route`
 If correct, you should see all 5 networks from the subnet chart above
