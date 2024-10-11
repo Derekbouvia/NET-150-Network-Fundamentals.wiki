@@ -1,5 +1,11 @@
 # **Brief Summary of Lab**
 In this lab we simulated a small network consisting of 4 computers and a switch. We initiated communication between the machines and observed the frames and what happened to understand a deeper understanding of the relationship between ARP and ethernet.
-* **How do you assign IP addresses and subnet masks to PCs in Packet Tracer?** To assign IP addresses to a computer, select the computer then click the config tab, then FastEthernet0 then type the IP address in the box Do the same for the Subnet mask in the subnet mask box
-* **How do you enter admin mode on the CLI in Packet Tracer?** Select CLI (Command line interface), if the prompt looks like switch> then you need to type enable to enter admin mode.
-* **How can you view the MAC address table from the CLI in Packet Tracer?** To view the MAC address table from the CLI in Packet Tracer while in the Command line interface type   show mac address-table
+# **Commands**
+`arp -a` can be used to bring up the arp table and any entries that might be there. In the Switch Command Line Interface (CLI), Inputting `enable` allows the user to become a root user, and then view the CAM table by inputting `show mac-address-table`.
+# **Tech Journal Questions:**
+## **How do you assign IP addresses and subnet masks to PCs in Packet Tracer?** 
+To assign IP addresses to a computer, select the computer then click the config tab, then FastEthernet0 then type the IP address in the box Do the same for the Subnet mask in the subnet mask box
+## **How do you enter admin mode on the CLI in Packet Tracer?** 
+Select CLI (Command line interface), if the prompt looks like switch> then you need to type `enable` to enter admin mode. You can confirm this by checking for the presence of a pound sign(#) where the user inputs entries.
+## **How can you view the MAC address table from the CLI in Packet Tracer?** 
+To view the MAC address table from the CLI in Packet Tracer while in the Command line interface type `show mac-address-table`
