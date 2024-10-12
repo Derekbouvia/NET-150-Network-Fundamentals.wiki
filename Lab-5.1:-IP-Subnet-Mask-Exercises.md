@@ -1,68 +1,11 @@
 # **Brief Summary of Lab**
 In this lab we answered questions regarding IP addresses
+# **Commands
+Binary uses the following for octets: 128,64,32,16,8,4,2,1.
+# **Tech Journal Q
 * **How do you convert a single octet within an IP address from decimal to binary?**
-
-The first, and probably most important step, is to put down this row of values:  
-128	64	32	16	8	4	2	1 
-We take the IP address: 154.31.16.13 and start with the first part, which is 154.
-
-Question: Can I subtract 64 from 26? Answer: NO. So we assign 0 to 64.
-
-Question: Can I subtract 128 from 154? Answer: YES. So we assign 1 to 128
-
-Question: Can I subtract 32 from 26? Answer: NO. So we assign 0 to 32.
-
-Question: Can I subtract 16 from 26? Answer: YES. So we assign 1 to 16. 
-
-That will give us a remainder of 10. (26-16=10). Question: Can I subtract 8 from 10? Answer: YES. So we assign 1 to 8.  
-That will give us a remainder of 2. (10-8=2). Question: Can I subtract 4 from 2? Answer: NO. So we assign 0 to 4.  
-
-Question: can I subtract 2 from 2? Answer: YES. So we assign 1 to 2.  
-
-That will give us a remainder of 0. So for the rest of the values in our row, we can assign 0.  
-So now we know that a decimal number 154 is 10011010 converted to binary form. To double check, we take the values assigned with 1 and add them together: 128+16+8+2=154  
-Our next number in the IP address is: 31. So we start with a question from step 2 again
-``` 
-Can I subtract 128 from 31? 
-128	64	32	16	8	4	2	1
-0	 	 	 	 	 	 	 
-Can I subtract 64 from 31?  
-128	64	32	16	8	4	2	1
-0	0	 	 	 	 	 	 
-Can I subtract 32 from 31?  
-128	64	32	16	8	4	2	1
-0	0	0	 	 	 	 	 
-Can I subtract 16 from 31?  
-128	64	32	16	8	4	2	1
-0	0	0	1	 	 	 	 
-Can I subtract 8 from 15 (remember, it’s the remainder)?  
-128	64	32	16	8	4	2	1
-0	0	0	1	1	 	 	 
-Can I subtract 4 from 7?  
-128	64	32	16	8	4	2	1
-0	0	0	1	1	1	 	 
-Can I subtract 2 from 3?  
-128	64	32	16	8	4	2	1
-0	0	0	1	1	1	1	 
-Can I subtract 1 from 1?  
-128	64	32	16	8	4	2	1
-0	0	0	1	1	1	1	1
-So the decimal number 31 is 00011111 converted to binary form. To double check: 16+8+4+2+1=31
-
-Next number is 16. I will perform the conversion in one step now.  
-128	64	32	16	8	4	2	1
-0	0	0	1	0	0	0	0
-So the decimal number 16 is 00010000 converted to binary form.  
-
-Next number is 13.  
-128	64	32	16	8	4	2	1
-0	0	0	0	1	1	0	1
-So the decimal number 13 is 00001101 in binary form. To double check: 8+4+1=13
-
-So the IP address of 154.31.16.13 has its binary form equivalent of:
-
-10011010.00011111.00010000.00001101
-
-```
-
-* **How do you find the network and host ID within an IP address?** ex: the binary version of 224 is 11100000, the network portion with be the part corresponding with the three 1's? and the host ID portion is the section associated with the 0's
+When converting an octet to binary (in theory from dotted decimal), you can use a conversion table. It uses an order as follows: 2^7 down to 2^0, which equals the values listed above in "useful commands and instructions". The combination of the numbers above range from 0-255, depending on which ones you use. In binary, zeroes and ones are used to represent true/false. For example, if you have the decimal value 55, you would start with the largest number that you can in the list (in this case 32 is the first number that is =< 55. This means that the places left of 32 are zeroes, because they are not used. 32 + 16 = 48, which is still smaller than 55, and since 48 <= 55, they are 'True' and hence have 1's in their placeholder. 48 + 8 is 56, and 56>55 therefore the 8 placeholder is false, because 32 + 16 + 8 is not <= 55. 4 is the next placeholder, and 32 + 16 + 4 = 52, and 52 <= 55. Continue down the line until you either hit 55 or run out of placeholders. (If you get the desired number before but haven't gone through all the placeholders, the rest of the values are zero.) Then comes 2 and 1, and when these are added you get 55 = 55. The placeholders for 128, 64, and 8 are 'False', so they have zeroes in their place. 32, 16, 4, 2, and 1 however, are 'True' and therefore have ones in their place. This results in 55 (decimal) being equivalent to **00110111** in binary.
+# **How do you find the network and host ID within an IP address?** 
+The network and host ID can be determined with a Subnet Mask. This is either formatted in CIDR (slash) notation or in dotted decimal notation. Both of these notations show how many bits are "masked" (This represents the Network ID) and what remains is the Host ID. For example, the IP address 216.93.144.0 /20 has a Network address that is 20 bits, meaning that the remaining 12 bits are the Host ID and can be used for individual device addresses or subnetting. The equivalent of "216.93.144.0 /20" (The CIDR notation) is IP: 216.93.144.0 Subnet Mask: 255.255.240.0 (Dotted Decimal Notation).
+# **How do you create a subnet ID within an IP address?**
+A subnet ID is created by "borrowing" bits from the host address, and those borrowed bits are then "added" to the network ID, meaning that they are now covered by the subnet mask. Returning to the example context used to describe subnet masks, recall that we had 12 bits in the Host address. Assume that we borrow 4 of these 12 bits to subnet the network. The host ID is now 8 bits in length, and there is what is called a subnet ID using the borrowed bits from the original host ID. If we included the subnet ID in the subnet mask, we now go from 255.255.240.0 to 255.255.255.0.
